@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Auto scrolling horizontal menu</title>
+  <style>
+    :root{
+      --gap: 16px;
+      --card-w: clamp(260px, 80vw, 360px); /* same width on all cards */
+      --card-h: 420px;                      /* same height on all cards */
+      --radius: 22px;
+      --bg: #0f2133;
+      --panel: #0b1a2a;
+      --text: #e7f0ff;
+      --muted: #9fb6d3;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body{
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 70% -10%, #1d3b5c 0%, transparent 60%),
+                  radial-gradient(800px 400px at -10% 30%, #1a3352 0%, transparent 60%),
+                  var(--bg);
+      color: var(--text);
+    }
+
+    .wrap{ max-width: 1100px; margin: 0 auto; padding: 28px clamp(16px, 4vw, 40px) 64px; }
+
+    h1{ font-size: clamp(28px, 5vw, 44px); line-height: 1.1; margin: 0 0 14px; }
+    p.lead{ color: var(--muted); margin: 0 0 28px; max-width: 56ch; }
+
+    .scroller{
+      position: relative;
+      display: flex;
+      gap: var(--gap);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: auto;
+      /* keep the centered card truly centered */
+      padding-inline: calc(50vw - var(--card-w) / 2);
+      scroll-padding-inline: calc(50vw - var(--card-w) / 2);
+      padding-block: 8px; /* top and bottom breathing room */
+
+      /* hide scrollbars cross browser */
+      scrollbar-width: none;   /* Firefox */
+      -ms-overflow-style: none;/* IE 10+ */
+      mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+    }
+    .scroller::-webkit-scrollbar{ display: none; }
+
+    .card{
+      flex: 0 0 var(--card-w);
+      width: var(--card-w);
+      height: var(--card-h);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, #132a44, #0f2238);
+      box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,0.08),
+        0 20px 40px rgba(0,0,0,0.35);
+      padding: 18px 18px 20px;
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      gap: 14px;
+      scroll-snap-align: center;
+    }
+
+    .icon{
+      width: 56px; height: 56px; border-radius: 14px;
+      display: grid; place-items: center;
+      background: radial-gradient(60% 60% at 35% 35%, rgba(255,255,255,0.35), rgba(255,255,255,0) 60%),
+                  linear-gradient(135deg, #2e6fe6, #8b5cf6);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.18);
+      font-weight: 700;
+    }
+
+    .title{ font-weight: 800; font-size: 22px; letter-spacing: 0.2px; }
+    .desc{
+      color: var(--muted);
+      font-size: 15px; line-height: 1.45;
+      display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden;
+      -webkit-line-clamp: 5; /* keep equal height regardless of text length */
+    }
+
+    .note{ color: #a5bedc; font-size: 13px; margin-top: 10px; }
+
+    .controls{ display:flex; gap: 10px; align-items:center; margin-top: 14px; }
+    .btn{
+      appearance: none; border: none; border-radius: 999px; padding: 10px 14px;
+      background: #1b3653; color: #d9e6ff; font-weight: 600; cursor: pointer;
+    }
+    .btn:focus-visible{ outline: 3px solid #7aa2ff; outline-offset: 2px; }
+
+    @media (prefers-reduced-motion: reduce){
+      .scroller{ scroll-behavior: auto; }
+    }
+  
+    /* Animated focus effects driven by --p (0 at center, 1 at far edge) */
+    .card{ position: relative; will-change: transform, box-shadow; transition: transform 450ms cubic-bezier(0.22,1,0.36,1), box-shadow 450ms cubic-bezier(0.22,1,0.36,1); }
+    .card{ transform: translateY(calc(12px * var(--p, 0.5))) scale(calc(0.95 + (1 - var(--p, 0.5)) * 0.08)); }
+    .card:hover{ transform: translateY(calc(8px * var(--p, 0.5) - 2px)) scale(calc(0.96 + (1 - var(--p, 0.5)) * 0.09)); }
+
+    /* Soft glow that grows toward the center */
+    .card::after{
+      content: ""; position: absolute; inset: -2px; border-radius: inherit; pointer-events: none;
+      background: conic-gradient(from 0deg, #7aa2ff, #a78bfa, #60a5fa, #22d3ee, #7aa2ff);
+      filter: blur(14px) saturate(1.1);
+      opacity: calc(0.25 * (1 - var(--p, 0.5)));
+      transition: opacity 360ms ease;
+      mix-blend-mode: screen;
+    }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      .card{ transition: none; }
+      .card::after{ transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Ce que nous réparons</h1>
+    <p class="lead">Diagnostics précis, réparations rapides et pièces certifiées pour assurer la longévité de vos appareils.</p>
+
+    <div class="scroller" id="repairs">
+      <article class="card">
+        <div class="icon">📱</div>
+        <div class="title">Telephones</div>
+        <div class="desc">Ecrans cassés, batteries fatiguées, caméras défectueuses, ports de charge capricieux.</div>
+      </article>
+      <article class="card">
+        <div class="icon">🎮</div>
+        <div class="title">Consoles</div>
+        <div class="desc">Problèmes d'alimentation, surchauffe, nettoyage interne, remplacement de connecteurs HDMI.</div>
+      </article>
+      <article class="card">
+        <div class="icon">📲</div>
+        <div class="title">Tablettes</div>
+        <div class="desc">Dalles tactiles, remplacements d'écran, réparations de boutons et connecteurs.</div>
+      </article>
+      <article class="card">
+        <div class="icon">💻</div>
+        <div class="title">PC portables</div>
+        <div class="desc">Optimisation, remplacement de clavier, réparations carte mère, upgrades SSD et RAM.</div>
+      </article>
+      <article class="card">
+        <div class="icon">🛠️</div>
+        <div class="title">Micro soudure</div>
+        <div class="desc">Interventions de précision sur cartes logiques, diagnostic avancé, réparations fines.</div>
+      </article>
+      <article class="card">
+        <div class="icon">✨</div>
+        <div class="title">Objets spéciaux</div>
+        <div class="desc">Casques audio pro, montres connectées, petites électroniques. Prise en charge sur devis.</div>
+      </article>
+    </div>
+
+    <div class="controls">
+      <button class="btn" id="prev">← Prev</button>
+      <button class="btn" id="next">Next →</button>
+      <span class="note">Auto défilement. Pause à l'interaction. Reprise après 2 s.</span>
+    </div>
+  </div>
+
+  <script>
+  // Smooth autoplay using custom tween, pause on interaction, resume after inactivity
+  const scroller = document.getElementById('repairs');
+  const cards = Array.from(scroller.querySelectorAll('.card'));
+  const DELAY = 2000;     // wait between items
+  const DURATION = 650;   // animation duration in ms
+
+  let index = 0;
+  let playTimer = null;
+  let resumeTimer = null;
+  let paused = false;
+  let cancelAnim = null;  // cancels current tween if any
+
+  function targetLeftFor(el){
+    return el.offsetLeft - (scroller.clientWidth - el.clientWidth) / 2;
+  }
+
+  function easeInOutCubic(t){ return t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2; }
+
+  function tweenScrollTo(left, duration = DURATION){
+    if (cancelAnim) cancelAnim();
+    const start = scroller.scrollLeft;
+    const delta = left - start;
+    const t0 = performance.now();
+    let rafId = null, stopped = false;
+
+    // Avoid snap fighting during animation
+    const prevSnap = scroller.style.scrollSnapType;
+    scroller.style.scrollSnapType = 'none';
+
+    function frame(now){
+      if (stopped) return;
+      const t = Math.min(1, (now - t0) / duration);
+      const v = start + delta * easeInOutCubic(t);
+      scroller.scrollLeft = v;
+      if (t < 1){ rafId = requestAnimationFrame(frame); }
+      else {
+        scroller.style.scrollSnapType = prevSnap || 'x mandatory';
+      }
+    }
+    rafId = requestAnimationFrame(frame);
+
+    cancelAnim = () => {
+      stopped = true;
+      if (rafId) cancelAnimationFrame(rafId);
+      scroller.style.scrollSnapType = prevSnap || 'x mandatory';
+    };
+
+    return new Promise(resolve => {
+      const check = () => {
+        if (stopped) return resolve('canceled');
+        const done = Math.abs(scroller.scrollLeft - left) < 0.5;
+        if (done){ resolve(); }
+        else requestAnimationFrame(check);
+      };
+      requestAnimationFrame(check);
+    });
+  }
+
+  function updateVisuals(){
+    const mid = scroller.scrollLeft + scroller.clientWidth / 2;
+    let bestIdx = 0, bestDist = Infinity;
+    cards.forEach((el, i) => {
+      const c = el.offsetLeft + el.offsetWidth / 2;
+      const dist = Math.abs(mid - c);
+      if (dist < bestDist){ bestDist = dist; bestIdx = i; }
+      const p = Math.min(dist / (scroller.clientWidth * 0.5), 1);
+      el.style.setProperty('--p', p.toFixed(4));
+    });
+    cards.forEach((el, i) => el.classList.toggle('active', i === bestIdx));
+  }
+
+  scroller.addEventListener('scroll', () => requestAnimationFrame(updateVisuals), { passive: true });
+
+  async function step(){
+    if (paused) return;
+    index = (index + 1) % cards.length;
+    await tweenScrollTo(targetLeftFor(cards[index]));
+    if (!paused) playTimer = setTimeout(step, DELAY);
+  }
+
+  function start(){
+    clearTimeout(playTimer);
+    playTimer = setTimeout(step, DELAY);
+  }
+
+  function pauseAndResume(){
+    paused = true;
+    if (cancelAnim) cancelAnim();
+    clearTimeout(playTimer);
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(() => { paused = false; step(); }, DELAY);
+  }
+
+  ['pointerdown','touchstart','wheel','keydown'].forEach(ev =>
+    scroller.addEventListener(ev, pauseAndResume, { passive: true })
+  );
+
+  // Start when visible
+  const io = new IntersectionObserver(entries => {
+    const e = entries[0];
+    if (e.isIntersecting) { paused = false; updateVisuals(); start(); }
+    else { clearTimeout(playTimer); }
+  }, { threshold: 0.1 });
+  io.observe(scroller);
+
+  // Demo buttons
+  document.getElementById('prev').addEventListener('click', () => {
+    pauseAndResume();
+    index = (index - 1 + cards.length) % cards.length;
+    tweenScrollTo(targetLeftFor(cards[index]));
+  });
+  document.getElementById('next').addEventListener('click', () => {
+    pauseAndResume();
+    index = (index + 1) % cards.length;
+    tweenScrollTo(targetLeftFor(cards[index]));
+  });
+
+  // Init
+  window.addEventListener('load', () => {
+    scroller.style.scrollSnapType = 'x mandatory';
+    scroller.scrollLeft = targetLeftFor(cards[0]);
+    updateVisuals();
+    start();
+  });
+  window.addEventListener('resize', () => {
+    scroller.scrollLeft = targetLeftFor(cards[index]);
+    updateVisuals();
+  });
+</script>
+</body>
+</html>

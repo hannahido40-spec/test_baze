@@ -1,0 +1,250 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Baze - Réparation d'appareils électroniques</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="hero" id="accueil">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Réparations expertes pour tous vos appareils</h1>
+            <p>La Baze redonne vie à vos téléphones, consoles de jeu, tablettes, PC portables et bien plus encore.</p>
+            <a class="btn btn-primary" href="#services">Découvrir nos services</a>
+        </div>
+        <div class="hero-carousel">
+            <div class="carousel-track">
+                <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1280&q=80" alt="Réparation de téléphone" class="carousel-slide active">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1280&q=80" alt="Technicien en micro-soudure" class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?auto=format&fit=crop&w=1280&q=80" alt="Réparation d'ordinateur portable" class="carousel-slide">
+            </div>
+            <div class="carousel-indicators">
+                <button class="indicator active" aria-label="Image 1"></button>
+                <button class="indicator" aria-label="Image 2"></button>
+                <button class="indicator" aria-label="Image 3"></button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="section" id="services">
+            <div class="wrap">
+                <div class="section-header">
+                    <h2>Ce que nous réparons</h2>
+                    <p class="lead">Diagnostics précis, réparations rapides et pièces certifiées pour assurer la longévité de vos appareils.</p>
+                </div>
+                <div class="services-scroller scroller" id="servicesScroller" tabindex="0">
+                    <article class="services-card card">
+                        <div class="services-card__icon">📱</div>
+                        <div class="services-card__title">Téléphones</div>
+                        <p class="services-card__desc">Écrans cassés, batteries fatiguées, caméras défectueuses, ports de charge capricieux.</p>
+                    </article>
+                    <article class="services-card card">
+                        <div class="services-card__icon">🎮</div>
+                        <div class="services-card__title">Consoles</div>
+                        <p class="services-card__desc">Problèmes d'alimentation, surchauffe, nettoyage interne, remplacement de connecteurs HDMI.</p>
+                    </article>
+                    <article class="services-card card">
+                        <div class="services-card__icon">📲</div>
+                        <div class="services-card__title">Tablettes</div>
+                        <p class="services-card__desc">Dalles tactiles, remplacements d'écran, réparations de boutons et connecteurs.</p>
+                    </article>
+                    <article class="services-card card">
+                        <div class="services-card__icon">💻</div>
+                        <div class="services-card__title">PC portables</div>
+                        <p class="services-card__desc">Optimisation, remplacement de clavier, réparations carte mère, upgrades SSD et RAM.</p>
+                    </article>
+                    <article class="services-card card">
+                        <div class="services-card__icon">🛠️</div>
+                        <div class="services-card__title">Micro-soudure</div>
+                        <p class="services-card__desc">Interventions de précision sur cartes logiques, diagnostic avancé, réparations fines.</p>
+                    </article>
+                    <article class="services-card card">
+                        <div class="services-card__icon">✨</div>
+                        <div class="services-card__title">Objets spéciaux</div>
+                        <p class="services-card__desc">Casques audio pro, montres connectées, petites électroniques. Prise en charge sur devis.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-accent" id="catalogue">
+            <div class="section-header">
+                <h2>Explorez nos réparations</h2>
+                <p>Glissez horizontalement pour parcourir nos expertises, de l’appareil jusqu’au service.</p>
+            </div>
+
+            <div class="catalogue">
+                <div class="catalogue-row is-active" data-flow-level="device">
+                    <div class="catalogue-row__header">
+                        <h3>Appareils pris en charge</h3>
+                        <span class="catalogue-hint">Faites glisser pour parcourir</span>
+                    </div>
+                    <div class="scroll-wrapper" data-scroll-container="deviceGallery" data-scroll-amount="320">
+                        <button class="scroll-arrow scroll-arrow--left" type="button" data-scroll-action="prev" data-scroll-target="deviceGallery" aria-label="Parcourir les appareils précédents">&#x2039;</button>
+                        <div class="scroll-gallery" id="deviceGallery" role="listbox" aria-label="Appareils pris en charge">
+                            <article class="gallery-card" role="option" tabindex="0" data-flow-value="smartphone" aria-label="Smartphones">
+                                <span class="gallery-card__icon" aria-hidden="true">&#x1F4F1;</span>
+                                <h4>Smartphones</h4>
+                            </article>
+                            <article class="gallery-card" role="option" tabindex="0" data-flow-value="tablette" aria-label="Tablettes">
+                                <span class="gallery-card__icon" aria-hidden="true">&#x1F4F6;</span>
+                                <h4>Tablettes</h4>
+                            </article>
+                            <article class="gallery-card" role="option" tabindex="0" data-flow-value="console" aria-label="Consoles">
+                                <span class="gallery-card__icon" aria-hidden="true">&#x1F3AE;</span>
+                                <h4>Consoles</h4>
+                            </article>
+                            <article class="gallery-card" role="option" tabindex="0" data-flow-value="laptop" aria-label="PC portables">
+                                <span class="gallery-card__icon" aria-hidden="true">&#x1F4BB;</span>
+                                <h4>PC portables</h4>
+                            </article>
+                            <article class="gallery-card" role="option" tabindex="0" data-flow-value="microsoudure" aria-label="Micro-soudure">
+                                <span class="gallery-card__icon" aria-hidden="true">&#x1F6E0;&#xFE0F;</span>
+                                <h4>Micro-soudure</h4>
+                            </article>
+                            <article class="gallery-card" role="option" tabindex="0" data-flow-value="special" aria-label="Objets spéciaux">
+                                <span class="gallery-card__icon" aria-hidden="true">&#x2728;</span>
+                                <h4>Objets spéciaux</h4>
+                            </article>
+                        </div>
+                        <button class="scroll-arrow scroll-arrow--right" type="button" data-scroll-action="next" data-scroll-target="deviceGallery" aria-label="Parcourir les appareils suivants">&#x203A;</button>
+                    </div>
+                </div>
+
+                <div class="catalogue-row is-collapsed" data-flow-level="brand" aria-hidden="true">
+                    <div class="catalogue-row__header">
+                        <button class="catalogue-return" type="button" data-action="back" aria-label="Revenir à l'étape précédente">&larr; Retour</button>
+                        <h3>Marque</h3>
+                    </div>
+                    <div class="scroll-wrapper" data-scroll-container="brandGallery" data-scroll-amount="320">
+                        <button class="scroll-arrow scroll-arrow--left" type="button" data-scroll-action="prev" data-scroll-target="brandGallery" aria-label="Voir les marques précédentes">&#x2039;</button>
+                        <div class="scroll-gallery" id="brandGallery" role="listbox" aria-label="Sélectionnez une marque">
+                        </div>
+                        <button class="scroll-arrow scroll-arrow--right" type="button" data-scroll-action="next" data-scroll-target="brandGallery" aria-label="Voir les marques suivantes">&#x203A;</button>
+                    </div>
+                </div>
+
+                <div class="catalogue-row is-collapsed" data-flow-level="model" aria-hidden="true">
+                    <div class="catalogue-row__header">
+                        <button class="catalogue-return" type="button" data-action="back" aria-label="Revenir à l'étape précédente">&larr; Retour</button>
+                        <h3>Modèle</h3>
+                    </div>
+                    <div class="scroll-wrapper" data-scroll-container="modelGallery" data-scroll-amount="320">
+                        <button class="scroll-arrow scroll-arrow--left" type="button" data-scroll-action="prev" data-scroll-target="modelGallery" aria-label="Voir les modèles précédents">&#x2039;</button>
+                        <div class="scroll-gallery" id="modelGallery" role="listbox" aria-label="Sélectionnez un modèle">
+                        </div>
+                        <button class="scroll-arrow scroll-arrow--right" type="button" data-scroll-action="next" data-scroll-target="modelGallery" aria-label="Voir les modèles suivants">&#x203A;</button>
+                    </div>
+                </div>
+
+                <div class="catalogue-row is-collapsed" data-flow-level="repair" aria-hidden="true">
+                    <div class="catalogue-row__header">
+                        <button class="catalogue-return" type="button" data-action="back" aria-label="Revenir à l'étape précédente">&larr; Retour</button>
+                        <h3>Type de réparation</h3>
+                    </div>
+                    <div class="scroll-wrapper" data-scroll-container="repairGallery" data-scroll-amount="320">
+                        <button class="scroll-arrow scroll-arrow--left" type="button" data-scroll-action="prev" data-scroll-target="repairGallery" aria-label="Voir les réparations précédentes">&#x2039;</button>
+                        <div class="scroll-gallery" id="repairGallery" role="listbox" aria-label="Sélectionnez un type de réparation">
+                        </div>
+                        <button class="scroll-arrow scroll-arrow--right" type="button" data-scroll-action="next" data-scroll-target="repairGallery" aria-label="Voir les réparations suivantes">&#x203A;</button>
+                    </div>
+                </div>
+
+                <div class="catalogue-row catalogue-summary is-collapsed" data-flow-level="summary" aria-hidden="true">
+                    <div class="catalogue-summary__header">
+                        <button class="catalogue-return" type="button" data-action="back" aria-label="Revenir à l'étape précédente">&larr; Retour</button>
+                        <h3>Résumé</h3>
+                    </div>
+                    <div class="summary-media" data-media-state="active">
+                        <img src="https://images.unsplash.com/photo-1510552776732-01acc8d58cc5?auto=format&fit=crop&w=900&q=70" alt="Illustration d'un smartphone en réparation" loading="lazy">
+                    </div>
+                    <article class="summary-panel" tabindex="-1" aria-live="polite">
+                        <h4>Résumé de votre demande</h4>
+                        <dl class="summary-list">
+                            <div class="summary-list__item" data-summary-item="device">
+                                <dt>Appareil</dt>
+                                <dd data-summary-field="device">—</dd>
+                            </div>
+                            <div class="summary-list__item" data-summary-item="brand">
+                                <dt>Marque</dt>
+                                <dd data-summary-field="brand">—</dd>
+                            </div>
+                            <div class="summary-list__item" data-summary-item="model">
+                                <dt>Modèle</dt>
+                                <dd data-summary-field="model">—</dd>
+                            </div>
+                            <div class="summary-list__item" data-summary-item="repair">
+                                <dt>Type de réparation</dt>
+                                <dd data-summary-field="repair">—</dd>
+                            </div>
+                        </dl>
+                        <div class="summary-price">
+                            <span class="summary-price__label">Prix</span>
+                            <span class="summary-price__value">À venir</span>
+                        </div>
+                        <button class="summary-primary" type="button">Demander un devis</button>
+                        <section class="summary-contact" aria-labelledby="summary-contact-title">
+                            <p class="summary-contact__title" id="summary-contact-title">Contact</p>
+                            <div class="summary-contact__buttons">
+                                <a class="summary-contact__button summary-action summary-action--instagram" href="https://instagram.com/labaze" target="_blank" rel="noopener">
+                                    <span class="summary-action__icon" aria-hidden="true">📸</span>
+                                    <span class="summary-action__label">Instagram</span>
+                                </a>
+                                <a class="summary-contact__button summary-action summary-action--whatsapp" href="https://wa.me/33600000000" target="_blank" rel="noopener">
+                                    <span class="summary-action__icon" aria-hidden="true">💬</span>
+                                    <span class="summary-action__label">WhatsApp</span>
+                                </a>
+                                <a class="summary-contact__button summary-action summary-action--phone" href="tel:+33600000000">
+                                    <span class="summary-action__icon" aria-hidden="true">📞</span>
+                                    <span class="summary-action__label">Appel</span>
+                                </a>
+                                <a class="summary-contact__button summary-action summary-action--email" href="mailto:contact@labaze.com">
+                                    <span class="summary-action__icon" aria-hidden="true">✉️</span>
+                                    <span class="summary-action__label">Email</span>
+                                </a>
+                            </div>
+                        </section>
+                    </article>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div>
+            <h3>Prêt pour une réparation ?</h3>
+            <p>Contactez-nous pour un devis express ou passez directement en boutique.</p>
+        </div>
+        <div class="footer-actions">
+            <a class="summary-action summary-action--instagram" href="https://instagram.com/labaze" target="_blank" rel="noopener">
+                <span class="summary-action__icon">&#x1F4F8;</span>
+                <span class="summary-action__label">Instagram</span>
+            </a>
+            <a class="summary-action summary-action--whatsapp" href="https://wa.me/33600000000" target="_blank" rel="noopener">
+                <span class="summary-action__icon">&#x1F4AC;</span>
+                <span class="summary-action__label">WhatsApp</span>
+            </a>
+            <a class="summary-action summary-action--sms" href="sms:+33600000000">
+                <span class="summary-action__icon">&#x1F4F1;</span>
+                <span class="summary-action__label">SMS</span>
+            </a>
+            <a class="summary-action summary-action--email" href="mailto:contact@labaze.com">
+                <span class="summary-action__icon">&#x2709;&#xFE0F;</span>
+                <span class="summary-action__label">Email</span>
+            </a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
